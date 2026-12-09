@@ -1,45 +1,93 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cam AI</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11131a">
+  <title>Cam AI V17</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bg"><i></i><i></i><i></i></div>
-<div class="app">
-  <aside class="side" id="side">
-    <div class="brand">Cam AI</div>
-    <button class="btn primary" id="newChat">+ Yeni sohbet</button>
-    <input class="search" id="search" type="search" placeholder="Sohbetlerde ara…" aria-label="Sohbetlerde ara">
-    <ul class="list" id="list"></ul>
-    <button class="btn ghost" id="settingsBtn">Ayarlar</button>
-  </aside>
-  <main class="main">
-    <header class="top">
-      <button class="btn ghost menu" id="menu" aria-label="Menü">☰</button>
-      <h1 id="title">Yeni sohbet</h1>
-      <button class="btn danger" id="delCur">Sohbeti sil</button>
-    </header>
-    <section class="msgs" id="msgs" aria-live="polite"></section>
-    <form class="composer" id="form">
-      <label class="toggle"><input type="checkbox" id="web" checked> Webde ara</label>
-      <input id="input" autocomplete="off" placeholder="Bir şey sor…">
-      <button class="btn primary" type="submit">Gönder</button>
-    </form>
-  </main>
-</div>
 
-<dialog id="dlg">
-  <form method="dialog" class="dlg">
-    <h2>Ayarlar</h2>
-    <p>Google AI Studio'dan aldığın Gemini API anahtarını gir. Anahtar sadece bu tarayıcıda saklanır.</p>
-    <label>Gemini API anahtarı<input id="aiKey" autocomplete="off"></label>
-    <div class="row"><button class="btn ghost" value="cancel">Kapat</button>
-    <button class="btn primary" id="save" value="ok">Kaydet</button></div>
-  </form>
-</dialog>
-<script src="script.js?v=12"></script>
+  <aside id="side">
+    <div class="brand">
+      <div class="logo">C</div>
+      <div>
+        <h2>Cam AI</h2>
+        <small>V17</small>
+      </div>
+    </div>
+
+    <button id="newChat" class="new-chat">＋ Yeni sohbet</button>
+
+    <input id="search" type="search" placeholder="Sohbetlerde ara...">
+
+    <div class="list-title">SOHBETLER</div>
+    <ul id="list"></ul>
+
+    <button id="settingsBtn" class="settings">⚙ API Ayarları</button>
+  </aside>
+
+  <main>
+    <header>
+      <button id="menu" class="menu">☰</button>
+      <div id="title">Cam AI V17</div>
+      <button id="delCur" class="delete-current">Sil</button>
+    </header>
+
+    <section id="msgs">
+      <div class="hello">
+        <div class="hello-logo">C</div>
+        <h2>Merhaba!</h2>
+        <p>Ben Cam AI V17. Sana nasıl yardımcı olabilirim?</p>
+      </div>
+    </section>
+
+    <div class="bottom">
+      <label class="web-option">
+        <input type="checkbox" id="web" checked>
+        Vikipedi araştırması
+      </label>
+
+      <form id="form">
+        <input
+          id="input"
+          type="text"
+          placeholder="Cam AI'ye mesaj yaz..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit" id="send">➤</button>
+      </form>
+
+      <small class="disclaimer">
+        Cam AI hata yapabilir. Önemli bilgileri kontrol et.
+      </small>
+    </div>
+  </main>
+
+  <dialog id="dlg">
+    <div class="dialog-logo">C</div>
+    <h2>Cam AI V17</h2>
+    <p>Devam etmek için OpenAI API anahtarını gir.</p>
+
+    <label for="aiKey">OpenAI API Key</label>
+    <input
+      id="aiKey"
+      type="password"
+      placeholder="API anahtarını buraya yaz"
+      autocomplete="off"
+    >
+
+    <div class="dialogButtons">
+      <button id="save" type="button">Kaydet</button>
+      <button id="closeDlg" type="button">Kapat</button>
+    </div>
+
+    <small>API anahtarını kimseyle paylaşma.</small>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>
